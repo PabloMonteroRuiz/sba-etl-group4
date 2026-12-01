@@ -105,7 +105,7 @@ Every notebook starts with `%run ./00_config`, so it does not need to be run sep
 | 1 | `02_bronze_naics` | `bls/industry-titles.csv` | `naics_bronze` | Ignacio |
 | 1 | `03_bronze_unemployment` | `fred/*.csv` | `unemployment_bronze` | Jorge |
 | 2 | `04_silver_loans` | `loans_bronze` | `loans_silver_staged` | Pablo |
-| 3 | `05_silver_naics` | `naics_bronze` (+ `loans_silver_staged` for the coverage check) | `naics_silver` | Ignacio |
+| 3 | `05_silver_naics` | `naics_bronze` (+ `loans_silver_staged` for the coverage check) | `naics_silver_staged`, `naics_silver` | Ignacio |
 | 3 | `06_silver_unemployment` | `unemployment_bronze` (+ `loans_silver_staged` for the coverage check) | `unemployment_silver` | Jorge |
 | 4 | `07_quality` | the three Silver tables | `loans_silver`, `loans_silver_quarantine`, `loans_silver_exceptions` | Martín |
 
@@ -123,9 +123,9 @@ Notebooks with the same step number are independent and can run in any order. `0
 
 | Member | Notebooks | Documentation | Reviews |
 |---|---|---|---|
-| Jorge Carro | `03_bronze_unemployment`, `06_silver_unemployment` | FRED sections of the report; period comparison | |
+| Jorge Carro | `03_bronze_unemployment`, `06_silver_unemployment` | FRED sections of the report; period comparison | Reviewed PRs #10, #12 |
 | Ignacio de Churruca | `02_bronze_naics`, `05_silver_naics` | Context, sources and initial assessment; data dictionary | |
-| Martín Monasterio | `07_quality` | Quality rule catalogue; decisions D-1 and D-2; Preparation and quality decisions (report) | Reviewed PRs #1, #3–#7, #9 |
-| Pablo Montero | `00_config`, `01_bronze_loans`, `04_silver_loans` | ETL design and loading strategy; README | |
+| Martín Monasterio | `07_quality` | Quality rule catalogue; decisions D-1 and D-2; Preparation and quality decisions (report) | Reviewed PRs #1, #3–#7, #9, #11 |
+| Pablo Montero | `00_config`, `01_bronze_loans`, `04_silver_loans` | ETL design and loading strategy; README | Reviewed PR #13 |
 
 The full history of commits and pull requests is on GitHub.
