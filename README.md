@@ -35,7 +35,7 @@ flowchart LR
     T2[("naics_silver")]
     T3[("unemployment_silver")]
   end
-  Q(["07_quality<br/>15 quality rules<br/>4 table checks"])
+  Q(["07_quality<br/>17 quality rules<br/>4 table checks"])
   subgraph FINAL["Silver · after quality rules"]
     direction TB
     L1[("loans_silver<br/>accepted loans")]
@@ -105,11 +105,11 @@ Every notebook starts with `%run ./00_config`, so it does not need to be run sep
 | 1 | `02_bronze_naics` | `bls/industry-titles.csv` | `naics_bronze` | Ignacio |
 | 1 | `03_bronze_unemployment` | `fred/*.csv` | `unemployment_bronze` | Jorge |
 | 2 | `04_silver_loans` | `loans_bronze` | `loans_silver_staged` | Pablo |
-| 2 | `05_silver_naics` | `naics_bronze` | `naics_silver` | Ignacio |
-| 2 | `06_silver_unemployment` | `unemployment_bronze` | `unemployment_silver` | Jorge |
-| 3 | `07_quality` | the three Silver tables | `loans_silver`, `loans_silver_quarantine`, `loans_silver_exceptions` | Martín |
+| 3 | `05_silver_naics` | `naics_bronze` (+ `loans_silver_staged` for the coverage check) | `naics_silver` | Ignacio |
+| 3 | `06_silver_unemployment` | `unemployment_bronze` (+ `loans_silver_staged` for the coverage check) | `unemployment_silver` | Jorge |
+| 4 | `07_quality` | the three Silver tables | `loans_silver`, `loans_silver_quarantine`, `loans_silver_exceptions` | Martín |
 
-Notebooks within the same step are independent. Each Silver notebook needs its own Bronze notebook first, and `07_quality` needs the three Silver notebooks.
+Notebooks with the same step number are independent and can run in any order. `04_silver_loans` runs before `05` and `06` because both read `loans_silver_staged` to check how many loans match their table. `07_quality` runs last.
 
 ## 5. Repeating the run safely
 
@@ -125,7 +125,7 @@ Notebooks within the same step are independent. Each Silver notebook needs its o
 |---|---|---|---|
 | Jorge Carro | `03_bronze_unemployment`, `06_silver_unemployment` | FRED sections of the report; period comparison | |
 | Ignacio de Churruca | `02_bronze_naics`, `05_silver_naics` | Context, sources and initial assessment; data dictionary | |
-| Martín Monasterio | `07_quality` | Quality rule catalogue; decisions D-1 and D-2 | Reviewed PRs #1, #3–#7 |
+| Martín Monasterio | `07_quality` | Quality rule catalogue; decisions D-1 and D-2; Preparation and quality decisions (report) | Reviewed PRs #1, #3–#7, #9 |
 | Pablo Montero | `00_config`, `01_bronze_loans`, `04_silver_loans` | ETL design and loading strategy; README | |
 
 The full history of commits and pull requests is on GitHub.
