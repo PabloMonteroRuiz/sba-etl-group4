@@ -136,18 +136,18 @@ Notebooks with the same step number are independent and can run in any order. `0
 
 ## 5. Gold job (`gold_pipeline`)
 
-The Gold layer runs as one Databricks job with six notebook tasks. Each task has the parameters `catalog` and `schema` (the widgets of `00_config`).
+The Gold layer runs as one Databricks job with six notebook tasks. The job has two parameters, `catalog` (`workspace`) and `schema` (`sba_etl`), which Databricks passes to every task (the widgets of `00_config`).
 
 | Task | Notebook | Depends on |
 |---|---|---|
 | `dims` | `08_gold_dims` | — |
 | `fact_loans` | `09_gold_fact_loans` | `dims` |
 | `fact_unemployment` | `10_gold_fact_unemployment` | `dims` |
-| `answers_q1` | `11_gold_answers_q1` | `dims`, `fact_loans` |
-| `answers_q2` | `12_gold_answers_q2` | `dims`, `fact_loans` |
-| `validate_gold` | `13_gold_validation` | the five tasks above |
+| `answers_q1` | `11_gold_answers_q1` | `fact_loans` |
+| `answers_q2` | `12_gold_answers_q2` | `fact_loans` |
+| `validation` | `13_gold_validation` | `answers_q1`, `answers_q2`, `fact_unemployment` |
 
-`validate_gold` recalculates every Gold figure from Silver, without reading Gold, and compares it with the Gold tables (68 checks). If any check fails, the task fails, so the run ends as failed in the job history. Run Bronze and Silver first: the job reads the Silver tables and does not rebuild them.
+`answers_q1` and `answers_q2` also wait for `dims` through `fact_loans`, so `validation` runs after every other task. `validation` recalculates every Gold figure from Silver, without reading Gold, and compares it with the Gold tables (68 checks). If any check fails, the task fails, so the run ends as failed in the job history. Run Bronze and Silver first: the job reads the Silver tables and does not rebuild them.
 
 ## 6. Repeating the run safely
 
@@ -173,7 +173,7 @@ Part 1 as submitted: tag `part1-submission`. No Bronze, Silver or quality logic 
 | #24 | `08`, `11`: fixes for serverless compute (`.rdd` → `collect`, division by zero → `try_divide`) | Pablo | merged without review |
 | #25 | `10_gold_fact_unemployment` | Jorge | merged by Martín |
 | #26 | `12_gold_answers_q2` | Jorge | Martín |
-| #27 | `13_gold_validation`; `07_quality` renames its second cell 19 to 19b; metadata of `01`, `03`, `06`, `07` | Martín | Pablo |
+| #27 | `13_gold_validation`; `07_quality` renames its second cell 19 to 19b; metadata of `01`, `03`, `06` | Martín | Pablo |
 
 ## 8. Contribution record
 
