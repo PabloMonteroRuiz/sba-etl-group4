@@ -81,7 +81,7 @@ flowchart LR
 | NAICS industry titles (BLS) | `bls/industry-titles.csv` | https://www.bls.gov/cew/classifications/industry/industry-titles.csv | 2026-11-24 | U.S. Government Work (public domain) | 2,678 | One industry code |
 | State unemployment rate (FRED / BLS LAUS) | `fred/{ST}UR.csv`, 51 files (50 states + DC) | https://fred.stlouisfed.org/graph/fredgraph.csv?id={ST}UR | 2026-11-24 | BLS data: U.S. Government Work (public domain) | 31,110 (610 months × 51) | One state and month |
 
-The SHA-256 checksum of every file is stored in the `SOURCES` manifest in `00_config`. Each Bronze notebook checks it before reading, so a different file version is never loaded by mistake.
+The SHA-256 checksum of every file is stored in the `SOURCES` manifest in `00_config`. Each Bronze notebook checks it before reading, so a different file version is never loaded by mistake. [`download_log.csv`](download_log.csv) records each downloaded file at download time: source, URL, access date, size in bytes, data rows and SHA-256 (54 files: 51 FRED series, the NAICS titles, `SBAnational.csv` and the Kaggle `archive.zip` it came in, which is listed but never loaded).
 
 ## 2. Requirements and permissions
 
@@ -174,14 +174,20 @@ Part 1 as submitted: tag `part1-submission`. No Bronze, Silver or quality logic 
 | #25 | `10_gold_fact_unemployment` | Jorge | merged by Martín |
 | #26 | `12_gold_answers_q2` | Jorge | Martín |
 | #27 | `13_gold_validation`; `07_quality` renames its second cell 19 to 19b; metadata of `01`, `03`, `06` | Martín | Pablo |
+| #28 | README for Part 2 (Gold, job, change log, contributions) | Pablo | Martín |
+| #29 | `13_gold_validation`: header names the job task `validation` | Martín | Pablo |
+| #30 | `10`, `12`: Markdown cells without the literal `%md` line; `12`: Step 9, question 2 by fiscal year | Jorge | Ignacio |
+| #31 | `01_bronze_loans`: step 4b recomputes every profiling count quoted in steps 3 and 4; step 3 corrected (33 names and 1 city with a backslash, `\r\n` line endings) | Pablo | Martín |
+| #32 | `07_quality`: step 2b recomputes the expected failures of every rule from `loans_bronze` | Martín | Jorge |
+| #33 | `download_log.csv`: size, data rows and SHA-256 of every source file | Jorge | Martín |
 
 ## 8. Contribution record
 
 | Member | Part 1 notebooks | Part 2 notebooks | Documentation | Reviews |
 |---|---|---|---|---|
-| Jorge Carro | `03_bronze_unemployment`, `06_silver_unemployment` | `10_gold_fact_unemployment`, `12_gold_answers_q2` | FRED sections of the report; period comparison; question 2 results | Reviewed PRs #10, #12 |
-| Ignacio de Churruca | `02_bronze_naics`, `05_silver_naics` | `08_gold_dims`, `11_gold_answers_q1` | Context, sources and initial assessment; data dictionary; Gold model; question 1 results | |
-| Martín Monasterio | `07_quality` | `13_gold_validation`; job `gold_pipeline` | Quality rule catalogue; decisions D-1 and D-2; preparation and quality decisions; execution and validation | Reviewed PRs #1, #3–#7, #9, #11, #18–#21, #26; merged #25 |
-| Pablo Montero | `00_config`, `01_bronze_loans`, `04_silver_loans` | `09_gold_fact_loans`, `14_incremental_merge`; fixes to `08` and `11` | ETL design and loading strategy; technical decisions, risks and improvements; changes since Part 1; incremental load plan; README | Reviewed PRs #13, #27 |
+| Jorge Carro | `03_bronze_unemployment`, `06_silver_unemployment` | `10_gold_fact_unemployment`, `12_gold_answers_q2` | FRED sections of the report; period comparison; question 2 results; `download_log.csv` | Reviewed PRs #10, #12; merged #32 |
+| Ignacio de Churruca | `02_bronze_naics`, `05_silver_naics` | `08_gold_dims`, `11_gold_answers_q1` | Context, sources and initial assessment; data dictionary; Gold model; question 1 results | Merged #30 |
+| Martín Monasterio | `07_quality` (step 2b added in Part 2) | `13_gold_validation`; job `gold_pipeline` | Quality rule catalogue; decisions D-1 and D-2; preparation and quality decisions; execution and validation | Reviewed PRs #1, #3–#7, #9, #11, #18–#21, #26, #28, #31; merged #25, #33 |
+| Pablo Montero | `00_config`, `01_bronze_loans` (profiling step 4b added in Part 2), `04_silver_loans` | `09_gold_fact_loans`, `14_incremental_merge`; fixes to `08` and `11` | ETL design and loading strategy; technical decisions, risks and improvements; changes since Part 1; incremental load plan; Figures 1a and 1b; README | Reviewed PRs #13, #27, #29 |
 
 The full history of commits and pull requests is on GitHub.
